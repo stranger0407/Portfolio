@@ -2,40 +2,37 @@ import styled from "styled-components";
 
 export const AboutStyled = styled.section`
   display: flex;
-  padding: 6rem 10%;
+  padding: 5.6rem 8%;
   position: relative;
   flex-direction: column-reverse;
-  min-height: 100vh;
-  
+  min-height: auto;
+
   @media (min-width: 992px) {
     flex-direction: row;
-    align-items: center;
+    align-items: flex-start;
   }
 
   .about-info {
     flex: 3;
-    padding-right: 3rem;
+    padding-right: 2rem;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    
+
     p:first-child {
-      font-size: 2.2rem;
+      font-size: clamp(2rem, 4vw, 2.7rem);
       font-weight: 700;
-      background: var(--gradient-primary);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 1.5rem;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
     }
 
     p {
-      margin-bottom: 1.5rem;
-      font-size: 1.15rem;
-      line-height: 1.8;
+      margin-bottom: 1rem;
+      font-size: 1.03rem;
+      line-height: 1.75;
       color: var(--text-secondary);
     }
-    
+
     @media (max-width: 991px) {
       padding-right: 0;
     }
@@ -52,114 +49,108 @@ export const AboutStyled = styled.section`
       max-width: 100%;
       height: auto;
       border-radius: 20px;
-      box-shadow: var(--shadow-lg);
-      border: 3px solid var(--border-color);
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(14, 116, 144, 0.18);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+
       &:hover {
-        transform: scale(1.05);
-        box-shadow: var(--shadow-glow), var(--shadow-lg);
-        border-color: var(--primary-color);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
       }
     }
 
     @media (max-width: 991px) {
-      margin-bottom: 3rem;
+      margin-bottom: 2rem;
     }
   }
 
   .education,
   .experience {
-    margin: 2rem 0;
-    padding: 2rem;
+    margin: 1.4rem 0;
+    padding: 1.4rem 1.5rem;
     background: var(--bg-card);
-    border-radius: 16px;
+    border-radius: 18px;
     border: 1px solid var(--border-color);
-    box-shadow: var(--shadow-md);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
     position: relative;
     overflow: hidden;
-    
+
     &::before {
       content: '';
       position: absolute;
       top: 0;
       left: 0;
-      width: 4px;
+      width: 6px;
       height: 100%;
       background: var(--gradient-primary);
     }
 
     &:hover {
-      transform: translateY(-5px);
-      box-shadow: var(--shadow-lg);
-      border-color: var(--primary-color);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(14, 116, 144, 0.35);
     }
 
     h3 {
-      font-size: 1.5rem;
-      background: var(--gradient-primary);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 1rem;
+      font-size: 1.15rem;
+      color: var(--text-primary);
+      margin-bottom: 0.7rem;
       font-weight: 700;
+      letter-spacing: 0.01em;
     }
 
     h4 {
-      font-size: 1.3rem;
-      margin-bottom: 0.5rem;
+      font-size: 1.08rem;
+      margin-bottom: 0.35rem;
       color: var(--text-primary);
       font-weight: 600;
     }
 
     h5 {
-      font-size: 1.15rem;
-      margin-bottom: 0.5rem;
+      font-size: 1.03rem;
+      margin-bottom: 0.4rem;
       color: var(--text-primary);
       font-weight: 500;
     }
 
     p {
-      margin-bottom: 0.5rem;
-      font-size: 1rem;
+      margin-bottom: 0.3rem;
+      font-size: 0.95rem;
       color: var(--text-muted);
     }
   }
 
   h3 {
     text-align: center;
-    margin: 2rem 0 1.5rem;
-    font-size: 1.8rem;
-    background: var(--gradient-primary);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    margin: 1.5rem 0 1.1rem;
+    font-size: 1.55rem;
+    color: var(--text-primary);
     font-weight: 700;
   }
 
   .hard-skills {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
-    margin-bottom: 2rem;
+    gap: 0.7rem;
+    margin-bottom: 1.6rem;
     width: 100%;
     max-width: 600px;
 
     @media (min-width: 576px) {
       grid-template-columns: repeat(5, 1fr);
-      gap: 1rem;
+      gap: 0.75rem;
     }
 
     @media (min-width: 768px) {
       grid-template-columns: repeat(5, 1fr);
-      gap: 1rem;
+      gap: 0.75rem;
       max-width: 500px;
     }
 
     @media (min-width: 992px) {
       grid-template-columns: repeat(4, 1fr);
-      gap: 1rem;
+      gap: 0.75rem;
       max-width: 100%;
     }
 
@@ -167,45 +158,30 @@ export const AboutStyled = styled.section`
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 0.7rem;
+      padding: 0.65rem;
       background: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-radius: 10px;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 12px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
       box-shadow: var(--shadow-sm);
       position: relative;
       overflow: hidden;
       aspect-ratio: 1;
       min-height: 60px;
-      
-      &::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: var(--gradient-primary);
-        opacity: 0;
-        transition: opacity 0.3s ease;
-      }
 
       &:hover {
-        transform: translateY(-8px) scale(1.05);
-        box-shadow: var(--shadow-glow), var(--shadow-md);
-        border-color: var(--primary-color);
-        
-        &::before {
-          opacity: 0.1;
-        }
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+        border-color: rgba(14, 116, 144, 0.4);
       }
 
       img {
         width: 100%;
         height: 100%;
-        max-width: 35px;
-        max-height: 35px;
+        max-width: 33px;
+        max-height: 33px;
         object-fit: contain;
         position: relative;
-        z-index: 1;
-        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
       }
     }
   }

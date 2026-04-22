@@ -2,7 +2,7 @@ import { HeaderStyled } from "./HeaderStyled";
 import { LogoStyled } from "../Logo/LogoStyled";
 import { NavigationStyled } from "../Navigation/NavigationStyled";
 import { MobileMenuButtonStyled } from "../MobileMenuButton/MobileMenuButtonStyled";
-import Resume from '../../assets/resume-new.pdf'
+import Resume from '../../assets/Raja_G_Jha_Resume.pdf'
 import { useState, useEffect } from "react";
 
 export default function Header() {

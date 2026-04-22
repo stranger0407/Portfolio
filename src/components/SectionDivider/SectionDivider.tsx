@@ -6,18 +6,18 @@ const wave = keyframes`
     transform: translateY(0) scale(1);
   }
   50% {
-    transform: translateY(-10px) scale(1.3);
+    transform: translateY(-3px) scale(1.08);
   }
 `;
 
 const glow = keyframes`
   0%, 100% {
-    opacity: 0.3;
-    box-shadow: 0 0 5px rgba(59, 130, 246, 0.3);
+    opacity: 0.35;
+    box-shadow: 0 0 0 rgba(14, 116, 144, 0);
   }
   50% {
-    opacity: 1;
-    box-shadow: 0 0 20px rgba(59, 130, 246, 0.8);
+    opacity: 0.8;
+    box-shadow: 0 0 10px rgba(14, 116, 144, 0.28);
   }
 `;
 
@@ -36,17 +36,17 @@ export const SectionDividerStyled = styled(motion.div)`
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
-  padding: 3rem 0;
+  gap: 0.7rem;
+  padding: 2rem 0;
   width: 100%;
-  max-width: 600px;
+  max-width: 520px;
   margin: 0 auto;
 
   .dot {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
-    background: var(--gradient-primary);
+    background: rgba(14, 116, 144, 0.65);
     animation: ${wave} 1.5s ease-in-out infinite, ${glow} 2s ease-in-out infinite;
     
     &:nth-child(2) {
@@ -76,16 +76,16 @@ export const SectionDividerStyled = styled(motion.div)`
 
   .line {
     flex: 1;
-    height: 2px;
+    height: 1px;
     background: linear-gradient(
       90deg,
       transparent 0%,
-      var(--border-color) 20%,
-      var(--primary-color) 50%,
-      var(--border-color) 80%,
+      rgba(100, 116, 139, 0.45) 20%,
+      rgba(14, 116, 144, 0.45) 50%,
+      rgba(100, 116, 139, 0.45) 80%,
       transparent 100%
     );
-    opacity: 0.5;
+    opacity: 0.9;
     animation: ${lineExpand} 1s ease-out forwards;
     
     &:first-child {

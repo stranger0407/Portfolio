@@ -5,11 +5,10 @@ export const ContainerStyled = styled.main`
   display: flex;
   flex-direction: column;
   padding-top: 70px;
-  background: var(--bg-primary);
+  background: transparent;
   position: relative;
   overflow-x: hidden;
-  
-  /* Subtle background pattern */
+
   &::before {
     content: '';
     position: fixed;
@@ -17,9 +16,9 @@ export const ContainerStyled = styled.main`
     left: 0;
     right: 0;
     bottom: 0;
-    background: 
-      radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.05) 0%, transparent 50%),
-      radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.05) 0%, transparent 50%);
+    background:
+      radial-gradient(circle at 18% 20%, rgba(14, 116, 144, 0.08) 0%, transparent 42%),
+      radial-gradient(circle at 84% 84%, rgba(245, 158, 11, 0.08) 0%, transparent 44%);
     pointer-events: none;
     z-index: 0;
   }

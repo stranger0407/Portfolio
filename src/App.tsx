@@ -9,16 +9,12 @@ import Projects from './components/Projects/Project';
 import { PageTransition } from './components/PageTransition/PageTransitionStyled';
 import ScrollToTop from './components/ScrollToTop/ScrollToTop';
 import SectionDivider from './components/SectionDivider/SectionDivider';
-import ParticleBackground from './components/ParticleBackground/ParticleBackground';
-import MagneticCursor from './components/MagneticCursor/MagneticCursor';
 import FloatingShapes from './components/FloatingShapes/FloatingShapes';
 
 function App() {
   return (
     <>
-      <ParticleBackground />
       <FloatingShapes />
-      <MagneticCursor />
       <ScrollToTop />
       <Header />
       <ContainerStyled>

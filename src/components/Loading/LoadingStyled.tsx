@@ -21,7 +21,7 @@ export const LoadingContainer = styled.div`
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  background: var(--bg-primary);
+  background: linear-gradient(180deg, #f7f9fc 0%, #edf3f8 100%);
   position: fixed;
   top: 0;
   left: 0;
@@ -33,7 +33,7 @@ export const LoadingContainer = styled.div`
 export const Spinner = styled.div`
   width: 60px;
   height: 60px;
-  border: 4px solid var(--border-color);
+  border: 4px solid #dce5ee;
   border-top-color: var(--primary-color);
   border-radius: 50%;
   animation: ${spin} 1s linear infinite;
@@ -41,7 +41,7 @@ export const Spinner = styled.div`
 `;
 
 export const LoadingText = styled.p`
-  font-size: 1.2rem;
+  font-size: 1rem;
   color: var(--text-secondary);
   font-weight: 500;
   animation: ${pulse} 1.5s ease-in-out infinite;

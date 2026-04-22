@@ -9,28 +9,28 @@ export default function Contact() {
       title: "Email",
       value: "rgjha2001@gmail.com",
       link: "mailto:rgjha2001@gmail.com",
-      gradient: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+      gradient: "linear-gradient(135deg, #0e7490 0%, #155e75 100%)"
     },
     {
       icon: "📱",
       title: "Phone",
       value: "+91 9106813893",
       link: "tel:+919106813893",
-      gradient: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)"
+      gradient: "linear-gradient(135deg, #0369a1 0%, #0f766e 100%)"
     },
     {
       icon: "📍",
       title: "Location",
       value: "Pune, India",
       link: "#",
-      gradient: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)"
+      gradient: "linear-gradient(135deg, #0f766e 0%, #16a34a 100%)"
     },
     {
       icon: "💼",
       title: "LinkedIn",
       value: "Connect with me",
       link: "https://linkedin.com/in/raja",
-      gradient: "linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)"
+      gradient: "linear-gradient(135deg, #0f172a 0%, #334155 100%)"
     }
   ];
 
@@ -44,7 +44,7 @@ export default function Contact() {
         transition={{ duration: 0.6 }}
       >
         <h2>Get In Touch</h2>
-        <p className="subtitle">Let's create something amazing together! 🚀</p>
+        <p className="subtitle">Let's create something meaningful together.</p>
       </motion.div>
 
       <div className="contact-container">

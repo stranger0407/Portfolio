@@ -52,20 +52,20 @@ export default function Hero() {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.2
+        staggerChildren: 0.1,
+        delayChildren: 0.1
       }
     }
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
+    hidden: { opacity: 0, y: 16 },
     visible: {
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.6,
-        ease: [0.6, -0.05, 0.01, 0.99]
+        duration: 0.45,
+        ease: "easeOut"
       }
     }
   };
@@ -82,13 +82,7 @@ export default function Hero() {
           Hello <img src={Hello} alt="Hello" width="20px" />, I'm
         </motion.p>
 
-        <motion.h1 
-          variants={itemVariants}
-          whileHover={{ 
-            scale: 1.02,
-            transition: { duration: 0.3 }
-          }}
-        >
+        <motion.h1 variants={itemVariants}>
           Raja Jha
         </motion.h1>
         
@@ -103,12 +97,9 @@ export default function Hero() {
         <motion.div variants={itemVariants} className="contact-info">
           <a href="#contact">
             <motion.button
-              whileHover={{ 
-                scale: 1.05,
-                boxShadow: "0 0 30px rgba(59, 130, 246, 0.5)"
-              }}
+              whileHover={{ y: -1 }}
               whileTap={{ scale: 0.95 }}
-              transition={{ type: "spring", stiffness: 400, damping: 17 }}
+              transition={{ duration: 0.2 }}
             >
               Let's Connect
             </motion.button>
@@ -122,27 +113,22 @@ export default function Hero() {
 
       <div className="hero-img">
         <motion.div
-          initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
-          animate={{ opacity: 1, scale: 1, rotate: 0 }}
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ 
-            duration: 0.8, 
-            delay: 0.3,
-            ease: [0.6, -0.05, 0.01, 0.99]
-          }}
-          whileHover={{ 
-            scale: 1.05,
-            rotate: 2,
-            transition: { duration: 0.4 }
+            duration: 0.55,
+            delay: 0.2,
+            ease: "easeOut"
           }}
         >
           <motion.img 
             src={Illustration} 
             alt="illustration"
             animate={{ 
-              y: [0, -15, 0],
+              y: [0, -8, 0],
             }}
             transition={{
-              duration: 4,
+              duration: 5,
               repeat: Infinity,
               ease: "easeInOut"
             }}

@@ -39,20 +39,13 @@ export default function SocialMedia(){
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.2 + index * 0.1 }}
-            whileHover={{ 
-              scale: 1.2, 
-              rotate: [0, -10, 10, 0],
-              transition: { duration: 0.3 }
-            }}
+            whileHover={{ y: -1, scale: 1.03 }}
             whileTap={{ scale: 0.9 }}
           >
             <motion.img 
               src={social.icon} 
               alt={social.alt}
               style={social.style}
-              whileHover={{
-                filter: "drop-shadow(0 0 10px rgba(59, 130, 246, 0.8))"
-              }}
             />
           </motion.a>
         ))}

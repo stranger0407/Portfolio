@@ -1,5 +1,19 @@
 export const projects = [
   {
+    github: "https://github.com/stranger0407/Financehub",
+    live: "https://financehub-gamma.vercel.app/",
+    title: "FinPulse – Financial News Aggregator",
+    desc: "Premium financial news aggregator with real-time market ticker tracking SENSEX, NIFTY, crypto & commodities. Features multi-source news aggregation, smart category filtering, instant search, and elegant slide-out article reader with glassmorphism dark mode design.",
+    technology: ["REACT", "TYPESCRIPT", "TAILWIND CSS", "VITE", "REACT QUERY"],
+  },
+  {
+    github: "https://github.com/stranger0407/Ecommerce",
+    live: "https://ecommerce-three-ruby-yrdj6u0e0e.vercel.app/",
+    title: "Mahalaxmi E-Commerce Platform",
+    desc: "Full-stack eCommerce platform for servers and computers with Spring Boot backend and React TypeScript frontend. Features JWT authentication, role-based access control, shopping cart, product management, and admin dashboard with MySQL database.",
+    technology: ["REACT", "TYPESCRIPT", "SPRING BOOT", "JAVA", "MySQL", "JWT"],
+  },
+  {
     github: "https://github.com/Raja-Simform/ecommerce-app",
     live: "",
     title: "E-Commerce Web Application",

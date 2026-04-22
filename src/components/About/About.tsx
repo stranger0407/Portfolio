@@ -50,7 +50,7 @@ export default function About() {
           initial="hidden"
           animate={isEducationInView ? "visible" : "hidden"}
         >
-          <h3>🎓 Education</h3>
+          <h3>Education</h3>
           <h5>Bachelor of Engineering (B.E.) in Computer Engineering</h5>
           <p>L.D. College of Engineering</p>
           <p>CGPA: 8.6/10.0</p>
@@ -63,7 +63,7 @@ export default function About() {
           initial="hidden"
           animate={isExperienceInView ? "visible" : "hidden"}
         >
-          <h3>💼 Professional Experience</h3>
+          <h3>Professional Experience</h3>
           <h4>Programmer Analyst Trainee</h4>
           <p>Cognizant Technology Solutions | 2025 - Present</p>
           <p>📍 India</p>
@@ -96,7 +96,7 @@ export default function About() {
             ease: [0.6, -0.05, 0.01, 0.99]
           }}
         >
-          🚀 Technical Skills
+          Technical Skills
         </motion.h3>
         
         <Skills />

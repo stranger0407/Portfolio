@@ -12,7 +12,7 @@ const SkillItem = styled(motion.div)`
     left: 50%;
     transform: translateX(-50%);
     padding: 0.4rem 0.8rem;
-    background: var(--bg-tertiary);
+    background: #0f172a;
     color: var(--text-primary);
     font-size: 0.75rem;
     font-weight: 500;
@@ -23,7 +23,7 @@ const SkillItem = styled(motion.div)`
     transition: all 0.3s ease;
     z-index: 10;
     box-shadow: var(--shadow-md);
-    border: 1px solid var(--border-color);
+    border: 1px solid rgba(255, 255, 255, 0.15);
   }
   
   &::before {
@@ -33,7 +33,7 @@ const SkillItem = styled(motion.div)`
     left: 50%;
     transform: translateX(-50%);
     border: 6px solid transparent;
-    border-bottom-color: var(--bg-tertiary);
+    border-bottom-color: #0f172a;
     opacity: 0;
     visibility: hidden;
     transition: all 0.3s ease;
@@ -59,14 +59,14 @@ export default function Skills() {
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 20, scale: 0.8 },
+    hidden: { opacity: 0, y: 16, scale: 0.92 },
     visible: {
       opacity: 1,
       y: 0,
       scale: 1,
       transition: {
-        duration: 0.4,
-        ease: [0.6, -0.05, 0.01, 0.99]
+        duration: 0.35,
+        ease: "easeOut"
       }
     }
   };
@@ -86,9 +86,9 @@ export default function Skills() {
           variants={itemVariants}
           data-tooltip={skill.alt}
           whileHover={{ 
-            scale: 1.15,
-            rotate: [0, -5, 5, 0],
-            transition: { duration: 0.3 }
+            y: -2,
+            scale: 1.04,
+            transition: { duration: 0.2 }
           }}
         >
           <img
