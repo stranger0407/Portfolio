@@ -1,11 +1,9 @@
 import { motion } from "motion/react"
-import Illustration from "../../assets/illustration.svg";
 import Hello from "../../assets/Hello.gif";
 import { HeroStyled } from "./HeroStyled";
 import SocialMedia from "../SocialMedia/SocialMedia";
 import { useState, useEffect } from "react";
 
-// Typewriter hook for animated text
 function useTypewriter(texts: string[], typingSpeed = 100, deletingSpeed = 50, pauseDuration = 2000) {
   const [displayText, setDisplayText] = useState('');
   const [textIndex, setTextIndex] = useState(0);
@@ -40,9 +38,9 @@ function useTypewriter(texts: string[], typingSpeed = 100, deletingSpeed = 50, p
 export default function Hero() {
   const roles = [
     "Full Stack Software Engineer",
-    "React.js Developer",
+    "React & Angular Developer",
     "Spring Boot Developer",
-    "Problem Solver"
+    "Problem Solver & System Designer"
   ];
   
   const typedText = useTypewriter(roles, 80, 40, 2000);
@@ -70,6 +68,16 @@ export default function Hero() {
     }
   };
 
+  const codeLines = [
+    { indent: 0, text: 'const developer = {', color: '#c792ea' },
+    { indent: 1, text: 'name: "Raja Jha",', color: '#c3e88d' },
+    { indent: 1, text: 'role: "Full Stack Engineer",', color: '#c3e88d' },
+    { indent: 1, text: 'stack: ["React", "Spring Boot", "Angular"],', color: '#89ddff' },
+    { indent: 1, text: 'passion: "Building scalable solutions",', color: '#f78c6c' },
+    { indent: 1, text: 'available: true,', color: '#ffcb6b' },
+    { indent: 0, text: '};', color: '#c792ea' },
+  ];
+
   return (
     <HeroStyled id="home">
       <motion.div 
@@ -91,17 +99,33 @@ export default function Hero() {
         </motion.h3>
 
         <motion.p variants={itemVariants} className="small-resume">
-          Transforming Ideas into Elegant and Scalable Solutions
+          Transforming ideas into elegant, performant & scalable web applications
         </motion.p>
 
-        <motion.div variants={itemVariants} className="contact-info">
+        <motion.div variants={itemVariants} className="hero-cta">
           <a href="#contact">
             <motion.button
-              whileHover={{ y: -1 }}
-              whileTap={{ scale: 0.95 }}
+              className="cta-primary"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
               transition={{ duration: 0.2 }}
             >
               Let's Connect
+            </motion.button>
+          </a>
+          <a href="/Raja_G_Jha_Resume.pdf" download="Raja_G_Jha_Resume.pdf">
+            <motion.button
+              className="cta-secondary"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ duration: 0.2 }}
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Resume
             </motion.button>
           </a>
         </motion.div>
@@ -111,29 +135,59 @@ export default function Hero() {
         </motion.div>
       </motion.div>
 
-      <div className="hero-img">
+      <div className="hero-visual">
         <motion.div
+          className="code-window"
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ 
             duration: 0.55,
-            delay: 0.2,
+            delay: 0.3,
             ease: "easeOut"
           }}
         >
-          <motion.img 
-            src={Illustration} 
-            alt="illustration"
-            animate={{ 
-              y: [0, -8, 0],
-            }}
-            transition={{
-              duration: 5,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-          />
+          <div className="window-header">
+            <div className="window-dots">
+              <span className="dot red"></span>
+              <span className="dot yellow"></span>
+              <span className="dot green"></span>
+            </div>
+            <span className="window-title">developer.ts</span>
+            <span className="window-spacer"></span>
+          </div>
+          <div className="window-body">
+            {codeLines.map((line, i) => (
+              <motion.div
+                key={i}
+                className="code-line"
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.6 + i * 0.08, duration: 0.3 }}
+              >
+                <span className="line-number">{i + 1}</span>
+                <span style={{ paddingLeft: `${line.indent * 1.5}rem`, color: line.color }}>
+                  {line.text}
+                </span>
+              </motion.div>
+            ))}
+            <motion.div
+              className="code-line cursor-line"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1.2 }}
+            >
+              <span className="line-number">{codeLines.length + 1}</span>
+              <span className="terminal-cursor">▊</span>
+            </motion.div>
+          </div>
         </motion.div>
+
+        {/* Decorative floating elements */}
+        <div className="hero-decoration">
+          <span className="deco-bracket">&lt;/&gt;</span>
+          <span className="deco-curly">&#123;&#125;</span>
+          <span className="deco-hash">#</span>
+        </div>
       </div>
     </HeroStyled>
   );

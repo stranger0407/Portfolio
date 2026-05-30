@@ -2,7 +2,6 @@ import { HeaderStyled } from "./HeaderStyled";
 import { LogoStyled } from "../Logo/LogoStyled";
 import { NavigationStyled } from "../Navigation/NavigationStyled";
 import { MobileMenuButtonStyled } from "../MobileMenuButton/MobileMenuButtonStyled";
-import Resume from '../../assets/Raja_G_Jha_Resume.pdf'
 import { useState, useEffect } from "react";
 
 export default function Header() {
@@ -12,10 +11,8 @@ export default function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      // Update header background on scroll
       setIsScrolled(window.scrollY > 50);
 
-      // Find active section
       const sections = ['home', 'about', 'project', 'contact'];
       const scrollPosition = window.scrollY + 100;
 
@@ -31,7 +28,7 @@ export default function Header() {
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -53,7 +50,7 @@ export default function Header() {
         <a href="#about" onClick={handleClose} className={activeSection === 'about' ? 'active' : ''}>About Me</a>
         <a href="#project" onClick={handleClose} className={activeSection === 'project' ? 'active' : ''}>Projects</a>
         <a href="#contact" onClick={handleClose} className={activeSection === 'contact' ? 'active' : ''}>Contact</a>
-        <a href={Resume} download onClick={handleClose}><button>Resume</button></a>
+        <a href="/Raja_G_Jha_Resume.pdf" download="Raja_G_Jha_Resume.pdf" onClick={handleClose}><button>Resume</button></a>
       </NavigationStyled>
       <MobileMenuButtonStyled aria-label="Toggle menu" onClick={HandleToggle}>
         <span className={open ? 'open' : ''}></span>

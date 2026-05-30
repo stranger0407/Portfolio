@@ -10,17 +10,6 @@ const wave = keyframes`
   }
 `;
 
-const glow = keyframes`
-  0%, 100% {
-    opacity: 0.35;
-    box-shadow: 0 0 0 rgba(14, 116, 144, 0);
-  }
-  50% {
-    opacity: 0.8;
-    box-shadow: 0 0 10px rgba(14, 116, 144, 0.28);
-  }
-`;
-
 const lineExpand = keyframes`
   0% {
     transform: scaleX(0);
@@ -47,7 +36,8 @@ export const SectionDividerStyled = styled(motion.div)`
     height: 6px;
     border-radius: 50%;
     background: rgba(14, 116, 144, 0.65);
-    animation: ${wave} 1.5s ease-in-out infinite, ${glow} 2s ease-in-out infinite;
+    animation: ${wave} 1.5s ease-in-out infinite;
+    will-change: transform;
     
     &:nth-child(2) {
       animation-delay: 0.15s;
@@ -63,14 +53,6 @@ export const SectionDividerStyled = styled(motion.div)`
     
     &:nth-child(5) {
       animation-delay: 0.6s;
-    }
-    
-    &:nth-child(6) {
-      animation-delay: 0.75s;
-    }
-    
-    &:nth-child(7) {
-      animation-delay: 0.9s;
     }
   }
 
@@ -107,8 +89,6 @@ export default function SectionDivider() {
       transition={{ duration: 0.8 }}
     >
       <span className="line" />
-      <span className="dot" />
-      <span className="dot" />
       <span className="dot" />
       <span className="dot" />
       <span className="dot" />

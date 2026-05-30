@@ -1,5 +1,22 @@
-import styled from 'styled-components';
-import { motion } from 'motion/react';
+import styled, { keyframes } from 'styled-components';
+
+const float1 = keyframes`
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(20px, -14px) scale(1.05); }
+  66% { transform: translate(-16px, 18px) scale(0.95); }
+`;
+
+const float2 = keyframes`
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-18px, 12px) scale(0.96); }
+  66% { transform: translate(14px, -20px) scale(1.04); }
+`;
+
+const float3 = keyframes`
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(16px, 16px) scale(1.03); }
+  66% { transform: translate(-12px, -14px) scale(0.97); }
+`;
 
 const FloatingContainer = styled.div`
   position: fixed;
@@ -11,23 +28,39 @@ const FloatingContainer = styled.div`
   z-index: 0;
   overflow: hidden;
   opacity: 0.55;
+  contain: strict;
 `;
 
-const FloatingShape = styled(motion.div)<{ $color: string; $size: number }>`
+interface ShapeProps {
+  $color: string;
+  $size: number;
+  $x: string;
+  $y: string;
+  $animIndex: number;
+  $duration: number;
+}
+
+const FloatingShape = styled.div<ShapeProps>`
   position: absolute;
-  width: ${props => props.$size}px;
-  height: ${props => props.$size}px;
+  width: ${p => p.$size}px;
+  height: ${p => p.$size}px;
+  left: ${p => p.$x};
+  top: ${p => p.$y};
   border-radius: 50%;
-  background: ${props => props.$color};
+  background: ${p => p.$color};
   filter: blur(72px);
   opacity: 0.3;
+  will-change: transform;
+  animation: ${p => [float1, float2, float3][p.$animIndex % 3]} ${p => p.$duration}s ease-in-out infinite;
+  backface-visibility: hidden;
+  transform: translateZ(0);
 `;
 
 const shapes = [
-  { x: '10%', y: '18%', size: 260, color: 'rgba(14, 116, 144, 0.22)', duration: 34 },
-  { x: '84%', y: '12%', size: 220, color: 'rgba(14, 116, 144, 0.16)', duration: 40 },
-  { x: '74%', y: '72%', size: 300, color: 'rgba(245, 158, 11, 0.14)', duration: 46 },
-  { x: '18%', y: '84%', size: 190, color: 'rgba(15, 23, 42, 0.1)', duration: 38 },
+  { x: '10%', y: '18%', size: 260, color: 'rgba(14, 116, 144, 0.22)', duration: 34, animIndex: 0 },
+  { x: '84%', y: '12%', size: 220, color: 'rgba(14, 116, 144, 0.16)', duration: 40, animIndex: 1 },
+  { x: '74%', y: '72%', size: 300, color: 'rgba(245, 158, 11, 0.14)', duration: 46, animIndex: 2 },
+  { x: '18%', y: '84%', size: 190, color: 'rgba(15, 23, 42, 0.1)', duration: 38, animIndex: 0 },
 ];
 
 export default function FloatingShapes() {
@@ -38,21 +71,10 @@ export default function FloatingShapes() {
           key={index}
           $color={shape.color}
           $size={shape.size}
-          initial={{ 
-            x: shape.x, 
-            y: shape.y,
-            scale: 1
-          }}
-          animate={{
-            x: [shape.x, `calc(${shape.x} + 20px)`, `calc(${shape.x} - 16px)`, shape.x],
-            y: [shape.y, `calc(${shape.y} - 14px)`, `calc(${shape.y} + 18px)`, shape.y],
-            scale: [1, 1.05, 0.95, 1],
-          }}
-          transition={{
-            duration: shape.duration,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
+          $x={shape.x}
+          $y={shape.y}
+          $animIndex={shape.animIndex}
+          $duration={shape.duration}
         />
       ))}
     </FloatingContainer>

@@ -4,8 +4,8 @@ import githubIcon from "../../assets/github.svg";
 import whatsapp from "../../assets/whatsapp.svg";
 
 const socialLinks = [
-  { href: "https://linkedin.com/in/raja", icon: linkedin, alt: "linkedin", label: "LinkedIn Profile" },
-  { href: "https://github.com/Raja-Simform", icon: githubIcon, alt: "github", label: "GitHub Profile" },
+  { href: "https://linkedin.com/in/raja-g-jha", icon: linkedin, alt: "linkedin", label: "LinkedIn Profile" },
+  { href: "https://github.com/stranger0407", icon: githubIcon, alt: "github", label: "GitHub Profile" },
   { 
     href: "https://leetcode.com/u/rgjha2001", 
     icon: "https://upload.wikimedia.org/wikipedia/commons/1/19/LeetCode_logo_black.png", 
