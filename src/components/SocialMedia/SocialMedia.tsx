@@ -2,19 +2,22 @@ import { motion } from "motion/react"
 import linkedin from "../../assets/linkedin.svg";
 import githubIcon from "../../assets/github.svg";
 import whatsapp from "../../assets/whatsapp.svg";
+import { profile } from "../../constants/ResumeConstant";
+
+const whatsappNumber = profile.phone.replace(/\D/g, "");
 
 const socialLinks = [
-  { href: "https://linkedin.com/in/raja-g-jha", icon: linkedin, alt: "linkedin", label: "LinkedIn Profile" },
-  { href: "https://github.com/stranger0407", icon: githubIcon, alt: "github", label: "GitHub Profile" },
+  { href: profile.linkedin, icon: linkedin, alt: "linkedin", label: "LinkedIn Profile" },
+  { href: profile.github, icon: githubIcon, alt: "github", label: "GitHub Profile" },
   { 
-    href: "https://leetcode.com/u/rgjha2001", 
+    href: profile.leetcode, 
     icon: "https://upload.wikimedia.org/wikipedia/commons/1/19/LeetCode_logo_black.png", 
     alt: "leetcode", 
     label: "LeetCode Profile",
     style: { filter: 'invert(1)' }
   },
   { 
-    href: "https://api.whatsapp.com/send/?phone=%2B919106813893&text=Hello+Raja+I+found+your+contact+through+portfolio+site.%0A%0A", 
+    href: `https://api.whatsapp.com/send/?phone=${whatsappNumber}&text=Hello+Raja+I+found+your+contact+through+portfolio+site.%0A%0A`, 
     icon: whatsapp, 
     alt: "whatsapp", 
     label: "WhatsApp Contact" 

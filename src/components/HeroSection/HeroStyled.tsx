@@ -120,6 +120,37 @@ export const HeroStyled = styled.section`
       margin: 0.85rem 0 0;
       max-width: 520px;
     }
+
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1.1rem;
+    }
+
+    .highlight-pill {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      padding: 0.55rem 0.8rem;
+      border-radius: 14px;
+      background: rgba(14, 116, 144, 0.08);
+      border: 1px solid rgba(14, 116, 144, 0.18);
+      min-width: 140px;
+    }
+
+    .highlight-value {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .highlight-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
   }
 
   .hero-cta {
@@ -403,6 +434,10 @@ export const HeroStyled = styled.section`
       h3::after {
         left: 50%;
         transform: translateX(-50%);
+      }
+
+      .hero-highlights {
+        justify-content: center;
       }
     }
 

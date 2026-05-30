@@ -10,28 +10,34 @@ export default function ProjectCard({
   desc,
   technology,
 }: ProjectCardProps) {
+  const hasLinks = Boolean(githubProp || live);
+
   return (
     <ProjectCardStyled>
-      <div className="link">
-        <a
-          href={githubProp}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="GitHub Link"
-        >
-          <img src={github} alt="github" />
-        </a>
-        {live && (
-          <a
-            href={live}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Live Link"
-          >
-            <img src={externalLink} alt="live demo" />
-          </a>
-        )}
-      </div>
+      {hasLinks ? (
+        <div className="link">
+          {githubProp ? (
+            <a
+              href={githubProp}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub Link"
+            >
+              <img src={github} alt="github" />
+            </a>
+          ) : null}
+          {live && (
+            <a
+              href={live}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Live Link"
+            >
+              <img src={externalLink} alt="live demo" />
+            </a>
+          )}
+        </div>
+      ) : null}
       <div className="description">
         <div className="title">{title}</div>
         <div className="description">{desc}</div>

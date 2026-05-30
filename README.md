@@ -13,7 +13,7 @@ A modern, responsive portfolio website showcasing projects, skills, and professi
 
 <br/>
 
-[Live Demo](#) • [Report Bug](#) • [Request Feature](#)
+[Live Demo](https://portfolio-six-gules-43.vercel.app) • [Report Bug](#) • [Request Feature](#)
 
 </div>
 
@@ -25,6 +25,7 @@ A modern, responsive portfolio website showcasing projects, skills, and professi
 - 📱 **Fully Responsive** - Optimized for all devices (mobile, tablet, desktop)
 - ⚡ **Lightning Fast** - Built with Vite for optimal performance
 - 🎭 **Smooth Animations** - Powered by Framer Motion
+- 📊 **GitHub Snapshot** - Live GitHub stats and featured repositories
 - 📧 **Contact Form** - Integrated with Web3Forms for seamless communication
 - 🔍 **SEO Optimized** - Meta tags, Open Graph, Twitter Cards, and structured data
 - ♿ **Accessible** - WCAG compliant with semantic HTML
@@ -79,8 +80,9 @@ Portfolio-project-dev/
 │   │   ├── Skills/          # Skills display
 │   │   └── ...              # Other UI components
 │   ├── constants/           # App constants and data
-│   │   ├── AboutConstant.ts # About section data
-│   │   └── ProjectConstant.ts # Projects data
+│   │   ├── AboutConstant.ts # Skills data
+│   │   ├── ProjectConstant.ts # Projects data
+│   │   └── ResumeConstant.ts # Resume and summary data
 │   ├── App.tsx              # Main app component
 │   ├── main.tsx             # App entry point
 │   └── index.css            # Global styles
@@ -157,24 +159,28 @@ Portfolio-project-dev/
 ### Update Personal Information
 
 1. **Hero Section**
-   - Edit `src/components/HeroSection/Hero.tsx`
-   - Update name, title, and description
+    - Edit `src/components/HeroSection/Hero.tsx`
+    - Update name, title, and description
 
 2. **About Section**
-   - Edit `src/components/About/About.tsx`
-   - Update bio and personal information
+    - Edit `src/components/About/About.tsx`
+    - Update bio and personal information
 
 3. **Skills**
-   - Update `src/constants/AboutConstant.ts`
-   - Add/remove skills as needed
+    - Update `src/constants/AboutConstant.ts`
+    - Add/remove skills as needed
 
 4. **Projects**
-   - Update `src/constants/ProjectConstant.ts`
-   - Add your projects with images, descriptions, and links
+    - Update `src/constants/ProjectConstant.ts`
+    - Add your projects with images, descriptions, and links
 
-5. **Contact Information**
-   - Edit `src/components/Contact/Contact.tsx`
-   - Update email, phone, location, and social links
+5. **Resume Data**
+    - Update `src/constants/ResumeConstant.ts`
+    - Keep summary, experience, education, and certifications in one place
+
+6. **Contact Information**
+    - Edit `src/components/Contact/Contact.tsx`
+    - Update email, phone, location, and social links
 
 ### Modify Color Scheme
 

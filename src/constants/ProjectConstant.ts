@@ -1,58 +1,47 @@
-export const projects = [
+export interface ProjectItem {
+  title: string;
+  desc: string;
+  technology: string[];
+  github?: string;
+  live?: string;
+}
+
+export const projects: ProjectItem[] = [
   {
-    github: "https://github.com/stranger0407/Financehub",
-    live: "https://financehub-gamma.vercel.app/",
-    title: "FinPulse – Financial News Aggregator",
-    desc: "Premium financial news aggregator with real-time market ticker tracking SENSEX, NIFTY, crypto & commodities. Features multi-source news aggregation, smart category filtering, instant search, and elegant slide-out article reader with glassmorphism dark mode design.",
-    technology: ["REACT", "TYPESCRIPT", "TAILWIND CSS", "VITE", "REACT QUERY"],
+    github: "https://github.com/stranger0407/neetpg-platform",
+    live: "https://neetpg-one.vercel.app/",
+    title: "NEET PG Platform",
+    desc: "Production-ready full-stack NEET PG practice platform with JWT authentication, topic-wise content delivery, and exam workflows. Built with Spring Boot APIs and validated end-to-end through Postman.",
+    technology: ["JAVA 17", "SPRING BOOT", "JPA/HIBERNATE", "JWT", "POSTGRESQL", "REACT"],
+  },
+  {
+    title: "ConflictView",
+    desc: "Real-time data tracking platform with Spring Boot REST APIs and WebSocket updates to an Angular dashboard, enabling instant insights without polling.",
+    technology: ["JAVA 17", "SPRING BOOT", "WEBSOCKET", "ANGULAR", "POSTGRESQL"],
   },
   {
     github: "https://github.com/stranger0407/Ecommerce",
     live: "https://ecommerce-three-ruby-yrdj6u0e0e.vercel.app/",
-    title: "Mahalaxmi E-Commerce Platform",
-    desc: "Full-stack eCommerce platform for servers and computers with Spring Boot backend and React TypeScript frontend. Features JWT authentication, role-based access control, shopping cart, product management, and admin dashboard with MySQL database.",
-    technology: ["REACT", "TYPESCRIPT", "SPRING BOOT", "JAVA", "MySQL", "JWT"],
+    title: "Ecommerce Platform",
+    desc: "End-to-end ecommerce backend with authentication, product management, cart, and order processing. Built with Spring Boot and JPA/Hibernate on MySQL with structured validation and error handling.",
+    technology: ["JAVA 17", "SPRING BOOT", "JPA/HIBERNATE", "MYSQL", "TYPESCRIPT", "JWT"],
   },
   {
-    github: "https://github.com/stranger0407/IndiaPost",
-    live: "",
-    title: "India Post Portal – Microservices Architecture",
-    desc: "Microservices-based portal for post office search, consignment tracking, and postal services. Built with React frontend and Spring Boot backend following clean architecture patterns with service discovery and API gateway.",
-    technology: ["REACT", "SPRING BOOT", "JAVA", "MICROSERVICES", "REST APIs"],
+    title: "Mithila Rachna Sangraha",
+    desc: "Digital archive for Maithili literature across eras with multilingual content rendering, poet-wise navigation, and filter-based discovery using a reusable React component architecture.",
+    technology: ["REACT", "VITE", "REACT ROUTER", "JAVASCRIPT"],
   },
   {
-    github: "https://github.com/stranger0407/neetpg-platform",
-    live: "https://neetpg-one.vercel.app/",
-    title: "NEET PG – Adaptive Learning Platform",
-    desc: "Production-grade NEET PG MCQ practice platform with adaptive learning, spaced repetition, and AI-powered explanations. Features intelligent question sequencing and comprehensive performance analytics.",
-    technology: ["JAVA", "SPRING BOOT", "REACT", "TYPESCRIPT", "AI/ML"],
+    github: "https://github.com/stranger0407/Financehub",
+    live: "https://financehub-gamma.vercel.app/",
+    title: "FinPulse – Financial News Aggregator",
+    desc: "Premium financial news aggregator with real-time market tickers for equities, crypto, and commodities. Includes multi-source aggregation, smart filters, and instant search.",
+    technology: ["REACT", "TYPESCRIPT", "TAILWIND CSS", "VITE", "REACT QUERY"],
   },
   {
     github: "https://github.com/stranger0407/ocr-pdf-studio",
-    live: "",
     title: "OCR PDF Studio",
-    desc: "Local web app to convert scanned/image-based PDFs into searchable PDFs using Tesseract OCR, Ghostscript, and OCRmyPDF. Features React frontend with FastAPI backend for fast, private document processing.",
+    desc: "Local web app that converts scanned PDFs into searchable documents using Tesseract OCR, Ghostscript, and OCRmyPDF with a fast React + FastAPI stack.",
     technology: ["REACT", "PYTHON", "FASTAPI", "TESSERACT OCR"],
-  },
-  {
-    github: "https://github.com/stranger0407/pdf-studio",
-    live: "",
-    title: "PDF Studio – Unified PDF Toolkit",
-    desc: "A comprehensive local PDF toolkit providing OCR, compression, and multiple PDF manipulation tools. Built for privacy-first document processing — fast, 100% local, zero cloud dependencies.",
-    technology: ["PYTHON", "REACT", "TYPESCRIPT", "FastAPI"],
-  },
-  {
-    github: "https://github.com/stranger0407/Portfolio",
-    live: "https://portfolio-six-gules-43.vercel.app",
-    title: "Developer Portfolio",
-    desc: "Modern, responsive portfolio website built with React, TypeScript, and Vite. Features smooth animations, SEO optimization, working contact form powered by Web3Forms, and a sleek professional UI design.",
-    technology: ["REACT", "TYPESCRIPT", "VITE", "STYLED COMPONENTS"],
-  },
-  {
-    github: "https://github.com/stranger0407/vlog-page",
-    live: "",
-    title: "Vlog Platform",
-    desc: "A modern video blogging platform with responsive UI, content management, and media-rich article publishing. Built with clean JavaScript architecture and elegant user experience.",
-    technology: ["JAVASCRIPT", "HTML", "CSS", "REST APIs"],
   },
 ];

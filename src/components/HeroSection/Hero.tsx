@@ -3,6 +3,7 @@ import Hello from "../../assets/Hello.gif";
 import { HeroStyled } from "./HeroStyled";
 import SocialMedia from "../SocialMedia/SocialMedia";
 import { useState, useEffect } from "react";
+import { heroHighlights, heroRoles, profile } from "../../constants/ResumeConstant";
 
 function useTypewriter(texts: string[], typingSpeed = 100, deletingSpeed = 50, pauseDuration = 2000) {
   const [displayText, setDisplayText] = useState('');
@@ -36,14 +37,7 @@ function useTypewriter(texts: string[], typingSpeed = 100, deletingSpeed = 50, p
 }
 
 export default function Hero() {
-  const roles = [
-    "Full Stack Software Engineer",
-    "React & Angular Developer",
-    "Spring Boot Developer",
-    "Problem Solver & System Designer"
-  ];
-  
-  const typedText = useTypewriter(roles, 80, 40, 2000);
+  const typedText = useTypewriter(heroRoles, 80, 40, 2000);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -69,12 +63,13 @@ export default function Hero() {
   };
 
   const codeLines = [
-    { indent: 0, text: 'const developer = {', color: '#c792ea' },
-    { indent: 1, text: 'name: "Raja Jha",', color: '#c3e88d' },
-    { indent: 1, text: 'role: "Full Stack Engineer",', color: '#c3e88d' },
-    { indent: 1, text: 'stack: ["React", "Spring Boot", "Angular"],', color: '#89ddff' },
-    { indent: 1, text: 'passion: "Building scalable solutions",', color: '#f78c6c' },
-    { indent: 1, text: 'available: true,', color: '#ffcb6b' },
+    { indent: 0, text: "const engineer = {", color: "#c792ea" },
+    { indent: 1, text: `name: "${profile.name}",`, color: "#c3e88d" },
+    { indent: 1, text: 'role: "Java Software Engineer",', color: "#c3e88d" },
+    { indent: 1, text: 'focus: ["Backend Systems", "REST APIs"],', color: "#89ddff" },
+    { indent: 1, text: 'cloud: ["AWS", "Azure"],', color: "#89ddff" },
+    { indent: 1, text: 'currently: "Cognizant",', color: "#f78c6c" },
+    { indent: 1, text: 'impact: "Reliable, scalable delivery",', color: "#ffcb6b" },
     { indent: 0, text: '};', color: '#c792ea' },
   ];
 
@@ -91,7 +86,7 @@ export default function Hero() {
         </motion.p>
 
         <motion.h1 variants={itemVariants}>
-          Raja Jha
+          {profile.name}
         </motion.h1>
         
         <motion.h3 variants={itemVariants} className="typewriter">
@@ -99,8 +94,17 @@ export default function Hero() {
         </motion.h3>
 
         <motion.p variants={itemVariants} className="small-resume">
-          Transforming ideas into elegant, performant & scalable web applications
+          Building enterprise-grade backend systems and polished web experiences
         </motion.p>
+
+        <motion.div variants={itemVariants} className="hero-highlights">
+          {heroHighlights.map((highlight) => (
+            <div key={highlight.label} className="highlight-pill">
+              <span className="highlight-value">{highlight.value}</span>
+              <span className="highlight-label">{highlight.label}</span>
+            </div>
+          ))}
+        </motion.div>
 
         <motion.div variants={itemVariants} className="hero-cta">
           <a href="#contact">

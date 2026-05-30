@@ -2,6 +2,7 @@ import { ProjectStyled } from "./ProjectStyled";
 import ProjectCard from "../ProjectCard/ProjectCard";
 import { projects } from "../../constants/ProjectConstant";
 import { motion } from "motion/react";
+import GitHubHighlights from "./GitHubHighlights";
 
 export default function Projects() {
   const containerVariants = {
@@ -59,6 +60,8 @@ export default function Projects() {
           );
         })}
       </motion.div>
+
+      <GitHubHighlights />
     </ProjectStyled>
   );
 }

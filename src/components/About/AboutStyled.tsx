@@ -33,6 +33,24 @@ export const AboutStyled = styled.section`
       color: var(--text-secondary);
     }
 
+    .summary-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.4rem;
+
+      span {
+        background: rgba(14, 116, 144, 0.12);
+        color: var(--primary-dark);
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        border: 1px solid rgba(14, 116, 144, 0.2);
+      }
+    }
+
     @media (max-width: 991px) {
       padding-right: 0;
     }
@@ -64,9 +82,17 @@ export const AboutStyled = styled.section`
     }
   }
 
-  .education,
-  .experience {
-    margin: 1.4rem 0;
+  .info-grid {
+    display: grid;
+    gap: 1.2rem;
+    margin: 1.6rem 0 0;
+
+    @media (min-width: 1200px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .info-card {
     padding: 1.4rem 1.5rem;
     background: var(--bg-card);
     border-radius: 18px;
@@ -101,23 +127,52 @@ export const AboutStyled = styled.section`
     }
 
     h4 {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       margin-bottom: 0.35rem;
       color: var(--text-primary);
       font-weight: 600;
     }
 
-    h5 {
-      font-size: 1.03rem;
-      margin-bottom: 0.4rem;
-      color: var(--text-primary);
-      font-weight: 500;
+    .info-block {
+      margin-bottom: 1rem;
     }
 
-    p {
-      margin-bottom: 0.3rem;
-      font-size: 0.95rem;
+    .meta {
+      margin-bottom: 0.2rem;
+      font-size: 0.92rem;
       color: var(--text-muted);
+    }
+
+    ul {
+      margin: 0.6rem 0 0;
+      padding-left: 1.1rem;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      line-height: 1.65;
+
+      li {
+        margin-bottom: 0.35rem;
+      }
+    }
+
+    .tag-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      padding-left: 0;
+      margin-top: 0.7rem;
+
+      li {
+        background: rgba(14, 116, 144, 0.1);
+        color: var(--primary-dark);
+        padding: 0.4rem 0.8rem;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        border: 1px solid rgba(14, 116, 144, 0.2);
+        margin-bottom: 0;
+      }
     }
   }
 

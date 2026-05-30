@@ -3,6 +3,13 @@ import rajaImg from "../../assets/raja.png";
 import { useRef } from "react";
 import Skills from "../Skills/Skills";
 import PersonalInfo from "../PersonalInfo/PersonalInfo";
+import {
+  achievements,
+  certifications,
+  education,
+  experience,
+  toolingHighlights,
+} from "../../constants/ResumeConstant";
 
 export default function About() {
   const aboutInfoRef = useRef<HTMLDivElement>(null);
@@ -10,29 +17,63 @@ export default function About() {
   return (
     <AboutStyled id="about">
       <div className="about-info" ref={aboutInfoRef}>
-        <PersonalInfo aboutInfoRef={aboutInfoRef} />
-        
-        <div className="education">
-          <h3>Education</h3>
-          <h5>Bachelor of Engineering (B.E.) in Computer Engineering</h5>
-          <p>L.D. College of Engineering</p>
-          <p>CGPA: 8.6/10.0</p>
-        </div>
-        
-        <div className="experience">
-          <h3>Professional Experience</h3>
-          <h4>Programmer Analyst Trainee</h4>
-          <p>Cognizant Technology Solutions | Jun 2025 - Present</p>
-          <p>📍 Pune, India</p>
-          <p>• Building enterprise-grade web applications using React, Angular and Spring Boot</p>
-          <p>• Working on microservices architecture with Docker and cloud deployment</p>
-          <br/>
-          <h4>React.js Developer Intern</h4>
-          <p>Simform Solutions | Jan 2025 - May 2025</p>
-          <p>📍 Ahmedabad, India</p>
-          <p>• Developed reusable component libraries with React, TypeScript and Storybook</p>
-          <p>• Built full-stack e-commerce and real-time collaborative applications</p>
-          <p>• Created custom React hooks, canvas-based tools, and Netflix-clone UI</p>
+        <PersonalInfo />
+
+        <div className="info-grid">
+          <div className="info-card education">
+            <h3>Education</h3>
+            {education.map((item) => (
+              <div className="info-block" key={`${item.school}-${item.degree}`}>
+                <h4>{item.degree}</h4>
+                <p className="meta">{item.school}</p>
+                <p className="meta">{item.period}</p>
+                {item.score ? <p className="meta">{item.score}</p> : null}
+              </div>
+            ))}
+          </div>
+
+          <div className="info-card experience">
+            <h3>Professional Experience</h3>
+            {experience.map((item) => (
+              <div className="info-block" key={`${item.company}-${item.role}`}>
+                <h4>{item.role}</h4>
+                <p className="meta">{item.company} | {item.period}</p>
+                {item.location ? <p className="meta">{item.location}</p> : null}
+                <ul>
+                  {item.highlights.map((highlight) => (
+                    <li key={highlight}>{highlight}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <div className="info-card certifications">
+            <h3>Certifications</h3>
+            <ul className="tag-list">
+              {certifications.map((certification) => (
+                <li key={certification}>{certification}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="info-card achievements">
+            <h3>Achievements</h3>
+            <ul>
+              {achievements.map((achievement) => (
+                <li key={achievement}>{achievement}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="info-card tooling">
+            <h3>Tooling & Practices</h3>
+            <ul className="tag-list">
+              {toolingHighlights.map((tooling) => (
+                <li key={tooling}>{tooling}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
 
